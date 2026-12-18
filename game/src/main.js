@@ -19,7 +19,7 @@ const params = new URLSearchParams(location.search);
 /** Scale the 1280 by 720 stage to the biggest size that fits the window. */
 function fitStage() {
   const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-  stage.style.transform = `scale(${scale})`;
+  stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
 }
 window.addEventListener('resize', fitStage);
 fitStage();

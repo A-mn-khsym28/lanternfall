@@ -20,8 +20,8 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #05060c; col
 body { font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; user-select: none; -webkit-user-select: none; }
 #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-#viewport { position: fixed; inset: 0; display: grid; place-items: center; }
-#stage { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center center; overflow: hidden; background: var(--ink); border-radius: 6px; box-shadow: 0 0 80px rgba(0, 0, 0, 0.8); }
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform: translate(-50%, -50%); transform-origin: center center; overflow: hidden; background: var(--ink); border-radius: 6px; box-shadow: 0 0 80px rgba(0, 0, 0, 0.8); }
 #table, #fx, #screen { position: absolute; inset: 0; }
 #fx { pointer-events: none; z-index: 60; }
 #screen { z-index: 80; pointer-events: none; }
@@ -127,12 +127,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #hand .card:hover { z-index: 30; transform: translateY(-44px) scale(1.1) rotate(0deg) !important; }
 #hand .card.playable { box-shadow: 0 0 0 2px rgba(242, 194, 91, 0.55), 0 0 18px rgba(242, 194, 91, 0.45), 0 6px 14px rgba(0, 0, 0, 0.55); }
 #hand .card.unaffordable { filter: saturate(0.45) brightness(0.72); }
-#hand .card.selected { z-index: 31; transform: translateY(-62px) scale(1.12) !important; box-shadow: 0 0 0 3px var(--gold), 0 0 34px rgba(242, 194, 91, 0.95); }
+#hand .card.selected { z-index: 31; transform: translateY(-16px) scale(1.05) !important; box-shadow: 0 0 0 3px var(--gold), 0 0 34px rgba(242, 194, 91, 0.95); }
 #hand .card.dragging { pointer-events: none; z-index: 70; transition: none; }
 .hand-key { position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%); font-size: 12px; color: rgba(246, 236, 211, 0.6); }
 
 #foe-hand { position: absolute; left: 0; top: 0; width: 1280px; height: 80px; pointer-events: none; z-index: 5; }
-#foe-hand .card { position: absolute; top: -78px; width: 72px; height: 100px; border-width: 2px; border-radius: 8px; }
+#foe-hand .card { position: absolute; top: -56px; width: 72px; height: 100px; border-width: 2px; border-radius: 8px; }
 
 /* ---- panels ---------------------------------------------------------------------------------- */
 
@@ -215,7 +215,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .spell-show { z-index: 40; }
 
 .shake { animation: screenshake 0.4s; }
-@keyframes screenshake { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(-7px, 3px); } 40% { transform: translate(6px, -4px); } 60% { transform: translate(-4px, 2px); } 80% { transform: translate(3px, -2px); } }
+@keyframes screenshake { 0%, 100% { translate: 0 0; } 20% { translate: -7px 3px; } 40% { translate: 6px -4px; } 60% { translate: -4px 2px; } 80% { translate: 3px -2px; } }
 
 /* ---- screens: title, deck choice, help, result ------------------------------------------------ */
 

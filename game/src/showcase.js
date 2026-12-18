@@ -7,7 +7,10 @@ import { chooseRivalPlay } from './opponent.js';
 import { setSpeed } from './animations.js';
 import { makeRng } from './rng.js';
 
+import { CARDS } from './cards.js';
+
 const settle = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const cost = (card) => CARDS[card.id].cost;
 
 async function until(test, limit = 60000) {
   const t0 = performance.now();
@@ -65,6 +68,13 @@ export async function runShowcase(name, { session, params, showTitle, startGame 
     await autoplay(session, noise, (s) => busy(s) || (s.ui.canAct && s.state.players[0].turns >= turnsWanted + 4) || s.state.winner !== null);
     setSpeed(1);
     await settle(700);
+    if (params.get('select') && session.ui.canAct) {
+      // Pick up the dearest unit card the player can afford, as a person about to place it would.
+      const hand = session.state.players[0].hand;
+      const choices = hand.filter((c) => session.ui.playable.has(c.uid)).sort((a, b) => cost(b) - cost(a));
+      if (choices.length > 0) session.selectCard(choices[0].uid);
+      await settle(500);
+    }
     document.body.dataset.shotBusy = busy(session) ? '1' : '0';
     document.body.dataset.shot = 'ready';
     return;
